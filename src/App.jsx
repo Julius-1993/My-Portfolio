@@ -67,7 +67,7 @@ export default function App() {
   const PROJECTS = [
     { id: 1, title: 'Ujimal Enterprise', description: 'Enterprise platform with just single page.', image: 'images/Ujimal Enterprise.PNG', url: 'https://ujimal-enterprises.onrender.com/' },
     { id: 2, title: 'Real-Estate website', description: 'Realtime real-estate website.', image: 'images/Realestate.PNG', url: 'https://realestate-ym5e.onrender.com/' },
-    { id: 3, title: 'Fintech App', description: 'Content engine with monetization.', image: 'images/Realestate.png', url: 'https://example.com' },
+    { id: 3, title: 'Auto-Mart', description: 'Dealing with all types of Automobile.', image: 'images/Auto-Mart.PNG', url: 'https://auto-mart-rosy.vercel.app/' },
     { id: 4, title: 'E-Commerce website', description: 'E-commerce platform with admin dashboard.', image: 'images/Edtek.PNG', url: 'https://edteksmartboard.vercel.app/' },
     { id: 5, title: 'Cargo and Logistics with flights booking', description: 'Cargo and Logistics with flights booking with admin dashboard.', image: 'images/BinB.PNG', url: 'https://bestinblack.vercel.app/' },
   ];
