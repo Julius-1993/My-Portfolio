@@ -65,7 +65,7 @@ export default function App() {
   };
 
   const PROJECTS = [
-    { id: 1, title: 'Ujimal Enterprise', description: 'Enterprise platform with just single page.', image: 'images/Ujimal.PNG', url: 'https://ecommerce-sage-tau-31.vercel.app/' },
+    { id: 1, title: 'Ujimal Enterprise', description: 'This is an E-commerce platform that allows users to browse and purchase solar products.', image: 'images/Ujimal.PNG', url: 'https://ecommerce-sage-tau-31.vercel.app/' },
     { id: 2, title: 'Real-Estate website', description: 'Realtime real-estate website.', image: 'images/Realestate.PNG', url: 'https://realestate-ym5e.onrender.com/' },
     { id: 3, title: 'Auto-Mart', description: 'Dealing with all types of Automobile.', image: 'images/Auto-Mart.PNG', url: 'https://auto-mart-rosy.vercel.app/' },
     { id: 4, title: 'E-Commerce website', description: 'E-commerce platform with admin dashboard.', image: 'images/Edtek.PNG', url: 'https://edteksmartboard.vercel.app/' },
