@@ -1,302 +1,132 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { FaWhatsapp, FaLinkedinIn } from "react-icons/fa";
-import { BsFacebook } from "react-icons/bs";
-import { BiLogoGmail } from "react-icons/bi";
-import { GoArrowUpRight } from "react-icons/go";
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  FaArrowRight, FaExternalLinkAlt, FaBars, FaCheck,
+  FaCode, FaEnvelope, FaGithub, FaLaptopCode, FaMapMarkerAlt,
+  FaMoon, FaSun, FaTimes, FaWhatsapp, FaLayerGroup, FaDatabase,
+  FaMobileAlt, FaCloud, FaReact, FaNodeJs
+} from 'react-icons/fa';
 
-function useReveal() {
-  const refs = useRef([]);
-  const setRef = (el) => {
-    if (el && !refs.current.includes(el)) refs.current.push(el);
-  };
+const PROFILE = {
+  name: 'Julius Aako',
+  brand: 'AJ',
+  role: 'Full-Stack Developer',
+  location: 'Lagos, Nigeria',
+  email: 'aakojuliusoluwanifemi@gmail.com',
+  whatsapp: 'https://wa.me/2349019445903?text=Hi%20Julius,%20I%20found%20your%20portfolio%20and%20would%20like%20to%20discuss%20a%20project.',
+  avatar: '/images/CEO.jpeg',
+  intro: 'I design and build digital products that solve real problems — from thoughtful interfaces to powerful applications behind the scenes.',
+};
+
+const PROJECTS = [
+  { id: 1, title: 'Ujimal Enterprise', category: 'E-commerce', description: 'An online solar-products storefront that helps customers explore products and shop with confidence.', image: '/images/Ujimal.PNG', url: 'https://ecommerce-sage-tau-31.vercel.app/', tags: ['E-commerce', 'Online store'] },
+  { id: 2, title: 'Real Estate Platform', category: 'Web application', description: 'A property-focused web experience for discovering real-estate opportunities.', image: '/images/Realestate.PNG', url: 'https://realestate-ym5e.onrender.com/', tags: ['Real estate', 'Web app'] },
+  { id: 3, title: 'Auto-Mart', category: 'Web application', description: 'An automotive marketplace concept for browsing a range of vehicles and automobile offerings.', image: '/images/Auto-Mart.PNG', url: 'https://auto-mart-rosy.vercel.app/', tags: ['Automotive', 'Marketplace'] },
+  { id: 4, title: 'EDTEK Smartboard', category: 'E-commerce', description: 'An e-commerce experience for interactive smartboard products, supported by an admin dashboard.', image: '/images/Edtek.PNG', url: 'https://edteksmartboard.vercel.app/', tags: ['E-commerce', 'Admin dashboard'] },
+  { id: 5, title: 'Best in Black', category: 'Booking & logistics', description: 'A cargo and logistics platform concept with flight-booking functionality and an admin dashboard.', image: '/images/BinB.PNG', url: 'https://bestinblack.vercel.app/', tags: ['Logistics', 'Booking'] },
+  { id: 6, title: 'EDTEK Inventory', category: 'Web application', description: 'An inventory-management solution created for EDTEK Interactive.', image: '/images/Inventory.PNG', url: 'https://edtekstore.vercel.app/', tags: ['Inventory', 'Management'] },
+];
+
+const SKILLS = [
+  { name: 'Frontend development', detail: 'React · Next.js · Tailwind CSS', icon: FaReact },
+  { name: 'Backend development', detail: 'Node.js · Express · REST APIs', icon: FaNodeJs },
+  { name: 'Data & storage', detail: 'MongoDB · MySQL · PostgreSQL', icon: FaDatabase },
+  { name: 'Mobile development', detail: 'React Native · Flutter · Expo', icon: FaMobileAlt },
+  { name: 'Cloud & delivery', detail: 'Vercel · Render · CI/CD', icon: FaCloud },
+  { name: 'Product engineering', detail: 'Dashboards · Integrations · UX', icon: FaLayerGroup },
+];
+
+function SectionHeading({ eyebrow, title, copy, light = false }) {
+  return <div className={`section-heading ${light ? 'section-heading-light' : ''}`}><span className="eyebrow">{eyebrow}</span><h2>{title}</h2>{copy && <p>{copy}</p>}</div>;
+}
+
+function App() {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [theme, setTheme] = useState(() => localStorage.getItem('aj-theme') || 'dark');
+  const [filter, setFilter] = useState('All');
+  const [form, setForm] = useState({ name: '', email: '', message: '' });
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('reveal-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
+    document.documentElement.dataset.theme = theme;
+    localStorage.setItem('aj-theme', theme);
+  }, [theme]);
 
-    refs.current.forEach((el) => observer.observe(el));
+  useEffect(() => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
     return () => observer.disconnect();
   }, []);
 
-  return setRef;
-}
+  const categories = useMemo(() => ['All', ...new Set(PROJECTS.map((p) => p.category))], []);
+  const visibleProjects = filter === 'All' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
 
-const ThemeToggle = () => {
-  // initialize theme from localStorage or prefer system
-  useEffect(() => {
-    const saved = localStorage.getItem('theme');
-    if (saved) {
-      document.documentElement.setAttribute('data-theme', saved);
-    } else {
-      // default to light
-      document.documentElement.setAttribute('data-theme', 'light');
-    }
-  }, []);
-
-  const toggle = () => {
-    const current = document.documentElement.getAttribute('data-theme') || 'light';
-    const next = current === 'light' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', next);
-    localStorage.setItem('theme', next);
-  };
-
-  return <button onClick={toggle} className="btn btn-ghost btn-sm">Click me</button>;
-};
-
-export default function App() {
-  const setRef = useReveal();
-  const [mobileNavOpen, setMobileNavOpen] = useState(false);
-
-  const PROFILE = {
-    name: 'Julius Aako',
-    title: 'Full-Stack Developer',
-    location: 'Lagos, Nigeria',
-    bio: 'I build fast, accessible and delightful web experiences. I love React, Node.js and clean, maintainable code.',
-    avatar: 'images/CEO.jpeg'
-  };
-
-  const PROJECTS = [
-    { id: 1, title: 'Ujimal Enterprise', description: 'This is an E-commerce platform that allows users to browse and purchase solar products.', image: 'images/Ujimal.PNG', url: 'https://ecommerce-sage-tau-31.vercel.app/' },
-    { id: 2, title: 'Real-Estate website', description: 'Realtime real-estate website.', image: 'images/Realestate.PNG', url: 'https://realestate-ym5e.onrender.com/' },
-    { id: 3, title: 'Auto-Mart', description: 'Dealing with all types of Automobile.', image: 'images/Auto-Mart.PNG', url: 'https://auto-mart-rosy.vercel.app/' },
-    { id: 4, title: 'E-Commerce website', description: 'E-commerce platform with admin dashboard.', image: 'images/Edtek.PNG', url: 'https://edteksmartboard.vercel.app/' },
-    { id: 5, title: 'Cargo and Logistics with flights booking', description: 'Cargo and Logistics with flights booking with admin dashboard.', image: 'images/BinB.PNG', url: 'https://bestinblack.vercel.app/' },
-    { id: 6, title: 'Cargo and Logistics with flights booking', description: 'This project is build for inventory management for EDTEK INTERACTIVE.', image: 'images/Inventory.PNG', url: 'https://edtekstore.vercel.app/' },
-  ];
-
-  const CONTACTS = {
-    whatsapp: 'https://wa.me/2349019445903?text=Hi%20Dev%20AJ%20there!',
-    facebook: 'https://facebook.com/YOURPROFILE',
-    linkedin: 'https://www.linkedin.com/in/YOURPROFILE',
-    email: 'mailto:aakojuliusoluwanifemi@gmail.com'
-  };
-
-  const handleNavClick = (e, id) => {
-    e.preventDefault();
-    setMobileNavOpen(false);
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  const closeMenu = () => setMenuOpen(false);
+  const submitMessage = (event) => {
+    event.preventDefault();
+    const message = `Hello Julius, my name is ${form.name}.\nEmail: ${form.email}\n\n${form.message}`;
+    window.open(`https://wa.me/2349019445903?text=${encodeURIComponent(message)}`, '_blank', 'noopener,noreferrer');
   };
 
   return (
-    <div className="min-h-screen bg-base-100 text-base-content" loading="lazy">
-      {/* NAVBAR */}
-      <nav className="sticky top-0 z-50 backdrop-blur bg-white/60 dark:bg-neutral-900/60 border-b">
-        <div className="container mx-auto px-4">
-          <div className="flex items-center justify-between h-16">
-            <a href="#hero" onClick={(e) => handleNavClick(e, 'hero')} className="flex items-center gap-3">
-              <div className="avatar">
-                <div className="w-10 h-10 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2">
-                  <img src={PROFILE.avatar} alt="avatar" loading="lazy" />
-                </div>
-              </div>
-              <span className="font-semibold">{PROFILE.name}</span>
-            </a>
-
-            <div className="hidden md:flex items-center gap-6">
-              <a href="#about" onClick={(e) => handleNavClick(e, 'about')} className="link link-hover">About</a>
-              <a href="#projects" onClick={(e) => handleNavClick(e, 'projects')} className="link link-hover">Projects</a>
-              <a href="#contact" onClick={(e) => handleNavClick(e, 'contact')} className="link link-hover">Contact</a>
-              <a href="#footer" onClick={(e) => handleNavClick(e, 'footer')} className="btn btn-primary btn-sm">Hire me</a>
-              <ThemeToggle />
-            </div>
-
-            <div className="md:hidden flex items-center gap-2">
-              <ThemeToggle />
-              <button className="btn btn-ghost btn-circle" onClick={() => setMobileNavOpen(!mobileNavOpen)} aria-label="Toggle menu">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={mobileNavOpen ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16M4 18h16'} />
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          {mobileNavOpen && (
-            <div className="md:hidden py-2">
-              <div className="flex flex-col gap-2">
-                <a href="#about" onClick={(e) => handleNavClick(e, 'about')} className="p-2">About</a>
-                <a href="#projects" onClick={(e) => handleNavClick(e, 'projects')} className="p-2">Projects</a>
-                <a href="#contact" onClick={(e) => handleNavClick(e, 'contact')} className="p-2">Contact</a>
-                <a href="#footer" onClick={(e) => handleNavClick(e, 'footer')} className="btn btn-primary btn-block">Hire me</a>
-              </div>
-            </div>
-          )}
-        </div>
-      </nav>
-
-      {/* HERO */}
-      <header id="hero" className="container mx-auto px-4 py-20">
-        <div className="grid md:grid-cols-2 gap-8 items-center">
-          <div ref={setRef} className="reveal transform transition duration-700 delay-75">
-            <p className="text-sm opacity-70">Hello, I'm</p>
-            <h1 className="text-4xl md:text-5xl font-extrabold leading-tight mt-2">{PROFILE.name}</h1>
-            <p className="text-xl mt-2 text-primary font-semibold">{PROFILE.title}</p>
-            <p className="mt-6 text-lg max-w-prose">{PROFILE.bio} I focus on performance, accessibility and delightful UX.</p>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <a href="#projects" onClick={(e) => handleNavClick(e, 'projects')} className="btn btn-primary btn-lg">See projects</a>
-              <a href={CONTACTS.email} className="btn btn-ghost btn-lg">Email me <BiLogoGmail /></a>
-            </div>
-
-            <div className="mt-8 flex gap-4 items-center">
-              <a href={CONTACTS.linkedin} target="_blank" rel="noreferrer" className="btn bg-black btn-sm btn-circle"><FaLinkedinIn className='text-white' /></a>
-              <a href={CONTACTS.facebook} target="_blank" rel="noreferrer" className="btn btn-sm btn-primary btn-circle"><BsFacebook /></a>
-              <a href={CONTACTS.whatsapp} target="_blank" rel="noreferrer" className="btn btn-sm btn-circle btn-success"><FaWhatsapp className='text-white'/></a>
-            </div>
-          </div>
-
-          <div ref={setRef} className="reveal flex justify-center md:justify-end">
-            <div className="w-56 h-56 md:w-72 md:h-72 rounded-2xl overflow-hidden shadow-xl transform transition hover:scale-105 duration-500">
-              <img src={PROFILE.avatar} alt="Profile" className="w-full h-full object-cover" loading="lazy" />
-            </div>
-          </div>
-        </div>
+    <div className="site-shell">
+      <div className="topline"><span><i /> Available for selected projects</span><span className="topline-location"><FaMapMarkerAlt /> Lagos, Nigeria</span></div>
+      <header className="site-header">
+        <a className="brand" href="#home" onClick={closeMenu} aria-label="AJ home"><span className="brand-mark">AJ<span>.</span></span><span className="brand-caption">DIGITAL STUDIO</span></a>
+        <nav className={`main-nav ${menuOpen ? 'nav-open' : ''}`} aria-label="Main navigation">
+          <a href="#about" onClick={closeMenu}>About</a><a href="#services" onClick={closeMenu}>Expertise</a><a href="#work" onClick={closeMenu}>Projects</a><a href="#contact" onClick={closeMenu}>Contact</a>
+          <a className="nav-cta" href={PROFILE.whatsapp} target="_blank" rel="noreferrer" onClick={closeMenu}>Let’s talk <FaExternalLinkAlt /></a>
+        </nav>
+        <div className="header-actions"><button className="theme-button" onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')} aria-label={`Switch to ${theme === 'dark' ? 'light' : 'dark'} theme`}>{theme === 'dark' ? <FaSun /> : <FaMoon />}</button><button className="menu-button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close navigation' : 'Open navigation'}>{menuOpen ? <FaTimes /> : <FaBars />}</button></div>
       </header>
 
-      {/* ABOUT */}
-      <section id="about" className="container mx-auto px-4 py-12">
-        <div className="grid md:grid-cols-3 gap-8 items-center">
-          <div ref={setRef} className="reveal md:col-span-2">
-            <h2 className="text-2xl font-bold">About me</h2>
-            <p className="mt-4 max-w-prose">I build modern web applications using React, Node, and cloud services. My focus is on performance (lazy loading, code splitting), accessibility (ARIA, keyboard navigation), and delightful micro-interactions.</p>
-
-            <div className="mt-6 grid sm:grid-cols-2 gap-4" loading="lazy">
-              <div className="p-4 border rounded-lg">
-                <h3 className="font-semibold">Performance</h3>
-                <p className="text-sm opacity-70">Images lazy-loaded, code splitting, optimized assets.</p>
-              </div>
-              <div className="p-4 border rounded-lg">
-                <h3 className="font-semibold">Accessibility</h3>
-                <p className="text-sm opacity-70">Semantic HTML, keyboard friendly navigation, proper alt text.</p>
-              </div>
-              <div className="p-4 border rounded-lg">
-                <h3 className="font-semibold">Testing</h3>
-                <p className="text-sm opacity-70">Unit and integration tests for reliable releases.</p>
-              </div>
-              <div className="p-4 border rounded-lg">
-                <h3 className="font-semibold">Design</h3>
-                <p className="text-sm opacity-70">Clean, responsive UI with delightful interactions.</p>
-              </div>
-            </div>
+      <main>
+        <section className="hero section-wrap" id="home">
+          <div className="hero-copy">
+            <div className="hero-kicker reveal"><span className="kicker-line" /> HELLO, I'M JULIUS AAKO</div>
+            <h1 className="reveal">Building digital<br /><span>experiences</span><br />that move ideas.</h1>
+            <p className="hero-intro reveal">{PROFILE.intro}</p>
+            <div className="hero-actions reveal"><a className="button button-primary" href="#work">Explore my work <FaArrowRight /></a><a className="button button-text" href={`mailto:${PROFILE.email}`}>Get in touch <FaExternalLinkAlt /></a></div>
+            <div className="hero-meta reveal"><div className="meta-avatars"><span>R</span><span>U</span><span>AJ</span></div><p><strong>Thoughtful code.</strong><br />Real-world solutions.</p><span className="meta-divider" /><span className="meta-role">{PROFILE.role}</span></div>
           </div>
-
-          <aside ref={setRef} className="reveal p-6 rounded-lg border">
-            <h4 className="font-semibold">Quick facts</h4>
-            <ul className="mt-4 space-y-2 text-sm">
-              <li><strong>Location:</strong> {PROFILE.location}</li>
-              <li><strong>Available:</strong> For hire / contract</li>
-              <li><strong>Stack:</strong> React, Node.js, MongoDB, Tailwind, MySQL, PostgreSQL, Flutter, Reactnative</li>
-              <li><strong>Contact:</strong> <a className="link" href={CONTACTS.email}>Email</a></li>
-            </ul>
-
-            <div className="mt-6">
-              <a href={CONTACTS.whatsapp} target="_blank" rel="noreferrer" className="btn btn-block btn-success">Message on WhatsApp <FaWhatsapp /></a>
-            </div>
-          </aside>
-        </div>
-      </section>
-
-      {/* SKILLS & EXPERIENCE */}
-      <section id="skills" className="container mx-auto px-4 py-12">
-        <h2 className="text-2xl font-bold mb-4">Skills & Experience</h2>
-        <div className="grid md:grid-cols-2 gap-6">
-          <div ref={setRef} className="reveal p-4 border rounded-lg">
-            <h3 className="font-semibold">Core skills</h3>
-            <ul className="list-disc list-inside mt-3 space-y-1 text-sm">
-              <li>React, Next.js, TailwindCSS</li>
-              <li>React Native, Flutter Expo</li>
-              <li>Node.js, Express, MongoDB</li>
-              <li>Mysql, PostgreSql</li>
-              <li>Testing, CI/CD, Deployment (Render, Vercel)</li>
-            </ul>
+          <div className="hero-visual reveal">
+            <div className="visual-orbit orbit-one" /><div className="visual-orbit orbit-two" />
+            <div className="portrait-frame"><img src={PROFILE.avatar} alt="Julius Aako, full-stack developer" fetchPriority="high" /></div>
+            <div className="portrait-label"><span className="label-dot" /><div><strong>Julius Aako</strong><small>Developer & problem solver</small></div></div>
+            <div className="floating-card card-code"><span className="floating-icon"><FaCode /></span><div><strong>Clean code</strong><small>Built to scale</small></div></div>
+            <div className="floating-card card-location"><FaMapMarkerAlt /><span>Lagos, NG</span></div>
+            <span className="visual-index">01 / THE INTRODUCTION</span>
           </div>
-          <div ref={setRef} className="reveal p-4 border rounded-lg">
-            <h3 className="font-semibold">Experience</h3>
-            <p className="mt-3 text-sm">4+ years building production-ready applications, from MVPs to scalable products. Worked on payments, realtime features, admin dashboards and mobile apps.</p>
+          <a className="scroll-cue" href="#about"><span /> SCROLL TO EXPLORE</a>
+        </section>
+
+        <section className="about-section section-wrap" id="about">
+          <SectionHeading eyebrow="A LITTLE ABOUT ME" title={<>Curious mind.<br /><span>Purposeful builder.</span></>} />
+          <div className="about-grid">
+            <div className="about-story reveal"><p className="lead-copy">I’m a developer who enjoys turning complex ideas into useful, easy-to-use digital products.</p><p>I work across the stack, bringing together thoughtful interface design, reliable application logic and practical problem-solving. I care about the details users notice — and the engineering quality they don't have to think about.</p><p>From e-commerce experiences to management dashboards and booking platforms, I enjoy building tools that make everyday work simpler.</p><a className="inline-link" href={`mailto:${PROFILE.email}`}>Have a project in mind? Let’s connect <FaExternalLinkAlt /></a></div>
+            <div className="about-facts reveal"><div className="fact-item"><span>01</span><div><strong>End-to-end thinking</strong><p>From first concept to deployment and iteration.</p></div></div><div className="fact-item"><span>02</span><div><strong>User-first approach</strong><p>Clear interfaces, responsive layouts and accessible experiences.</p></div></div><div className="fact-item"><span>03</span><div><strong>Practical execution</strong><p>Maintainable solutions built around real needs.</p></div></div><div className="fact-footer"><span><FaMapMarkerAlt /> {PROFILE.location}</span><span><i /> Open to opportunities</span></div></div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* PROJECTS */}
-      <section id="projects" className="container mx-auto px-4 py-12">
-        <h2 className="text-2xl font-bold mb-6">Selected projects</h2>
-        <div className="grid md:grid-cols-3 sm:grid-cols-2 gap-6">
-          {PROJECTS.map((p) => (
-            <article key={p.id} ref={setRef} className="reveal card card-compact bg-base-200 shadow-lg hover:shadow-xl transform transition hover:-translate-y-1">
-              <figure>
-                <img src={p.image} alt={p.title} loading="lazy" className="w-full h-48 object-cover" />
-              </figure>
-              <div className="card-body">
-                <h3 className="card-title">{p.title}</h3>
-                <p className="text-sm opacity-70">{p.description}</p>
-                <div className="card-actions justify-end">
-                  <a href={p.url} target="_blank" rel="noreferrer" className="btn btn-primary btn-sm"><GoArrowUpRight className='text-xl' /></a>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
+        <section className="expertise-section" id="services"><div className="section-wrap"><SectionHeading eyebrow="WHAT I BRING TO THE TABLE" title={<>A versatile toolkit<br /><span>for ambitious ideas.</span></>} copy="The right tools for the problem — with a focus on performance, maintainability and a polished user experience." /><div className="skills-grid">{SKILLS.map((skill, index) => { const Icon = skill.icon; return <article className="skill-card reveal" key={skill.name}><div className="skill-top"><span className="skill-icon"><Icon /></span><span className="skill-number">0{index + 1}</span></div><h3>{skill.name}</h3><p>{skill.detail}</p><span className="skill-arrow"><FaExternalLinkAlt /></span></article>; })}</div></div></section>
 
-      {/* CONTACT */}
-      <section id="contact" className="container mx-auto px-4 py-12">
-        <div className="grid md:grid-cols-2 gap-8 items-center">
-          <div ref={setRef} className="reveal">
-            <h2 className="text-2xl font-bold">Get in touch</h2>
-            <p className="mt-4 max-w-prose">Want to collaborate? Send me a quick message through any of the channels below. I'll usually respond within 24–48 hours.</p>
+        <section className="work-section section-wrap" id="work"><div className="work-heading"><SectionHeading eyebrow="A SELECTION OF MY WORK" title={<>Made with intent.<br /><span>Built to be useful.</span></>} copy="A few projects across commerce, business tools and digital services." /><div className="project-count"><strong>06</strong><span>FEATURED<br />PROJECTS</span></div></div>
+          <div className="project-filters" aria-label="Filter projects">{categories.map((category) => <button key={category} className={filter === category ? 'filter-active' : ''} onClick={() => setFilter(category)}>{category}</button>)}</div>
+          <div className="projects-grid">{visibleProjects.map((project, index) => <article className="project-card reveal" key={project.id}><a className="project-image" href={project.url} target="_blank" rel="noreferrer" aria-label={`View ${project.title}`}><img src={project.image} alt={`${project.title} website preview`} loading="lazy" /><span className="project-open"><FaExternalLinkAlt /></span><span className="project-index">0{project.id}</span></a><div className="project-info"><div><span className="project-category">{project.category}</span><h3>{project.title}</h3><p>{project.description}</p><div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div><a className="project-link" href={project.url} target="_blank" rel="noreferrer" aria-label={`Open ${project.title}`}><FaExternalLinkAlt /></a></div></article>)}</div>
+          <div className="work-note"><span><FaCheck /> Selected work from my development journey</span><span>More projects coming soon</span></div>
+        </section>
 
-            <div className="mt-6 space-y-3">
-              <a href={CONTACTS.whatsapp} target="_blank" rel="noreferrer" className="btn btn-success btn-block"><FaWhatsapp /></a>
-              <a href={CONTACTS.facebook} target="_blank" rel="noreferrer" className="btn btn-primary btn-block"><BsFacebook /></a>
-              <a href={CONTACTS.linkedin} target="_blank" rel="noreferrer" className="btn btn-outline btn-block"><FaLinkedinIn /></a>
-              <a href={CONTACTS.email} className="btn btn-secondary btn-block"><BiLogoGmail /></a>
-            </div>
-          </div>
+        <section className="contact-section" id="contact"><div className="section-wrap contact-wrap"><div className="contact-copy reveal"><span className="eyebrow">HAVE SOMETHING IN MIND?</span><h2>Let’s make<br /><span>it happen.</span></h2><p>Have an idea, a challenge to solve or a team that needs an extra pair of hands? I’d love to hear about it.</p><a className="contact-email" href={`mailto:${PROFILE.email}`}>{PROFILE.email} <FaExternalLinkAlt /></a></div><form className="contact-form reveal" onSubmit={submitMessage}><div className="form-heading"><span>START A CONVERSATION</span><p>Tell me a little about what you’re working on.</p></div><label>Your name<input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="How should I address you?" /></label><label>Email address<input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="you@example.com" /></label><label>Project details<textarea required rows="4" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="A few details about your idea..." /></label><button className="button button-primary form-submit" type="submit">Send message via WhatsApp <FaExternalLinkAlt /></button><small className="form-note">This opens WhatsApp with your message ready to send.</small></form></div></section>
+      </main>
 
-          <form ref={setRef} className="reveal p-6 rounded-lg border" onSubmit={(e) => { e.preventDefault(); window.open(CONTACTS.whatsapp, '_blank'); }}>
-            <h3 className="font-semibold">Send a quick message</h3>
-            <div className="mt-4 grid grid-cols-1 gap-3">
-              <input name="name" type="text" placeholder="Your name" className="input input-bordered w-full" required />
-              <input name="email" type="email" placeholder="Your email" className="input input-bordered w-full" required />
-              <textarea name="message" placeholder="Your message" className="textarea textarea-bordered w-full" rows={4} required />
-              <button type="submit" className="btn btn-success">Send via WhatsApp <FaWhatsapp /></button>
-            </div>
-          </form>
-        </div>
-      </section>
-
-      {/* FOOTER */}
-      <footer id="footer" className="border-t">
-        <div className="container mx-auto px-4 py-8 flex flex-col md:flex-row justify-between items-center gap-4">
-          <div className="flex items-center gap-3">
-            <div className="avatar">
-              <div className="w-12 h-12 rounded-full overflow-hidden">
-                <img src={PROFILE.avatar} alt="avatar small" loading="lazy" />
-              </div>
-            </div>
-            <div>
-              <div className="font-semibold">{PROFILE.name}</div>
-              <div className="text-sm opacity-60">{PROFILE.title}</div>
-            </div>
-          </div>
-
-          <div className="flex gap-2">
-            <a href={CONTACTS.linkedin} target="_blank" rel="noreferrer" className="btn btn-ghost btn-sm"><FaLinkedinIn /></a>
-            <a href={CONTACTS.facebook} target="_blank" rel="noreferrer" className="btn btn-ghost btn-sm"><BsFacebook/></a>
-            <a href={CONTACTS.whatsapp} target="_blank" rel="noreferrer" className="btn btn-ghost btn-sm"><FaWhatsapp /></a>
-          </div>
-          <div className="text-sm opacity-70">© {new Date().getFullYear()} {PROFILE.name}. All rights reserved.</div>
-        </div>
-      </footer>
+      <footer className="site-footer"><div className="section-wrap footer-main"><a className="brand footer-brand" href="#home"><span className="brand-mark">AJ<span>.</span></span><span className="brand-caption">DIGITAL STUDIO</span></a><p>Thoughtful digital experiences,<br />built one line at a time.</p><div className="footer-links"><a href={`mailto:${PROFILE.email}`} aria-label="Email Julius"><FaEnvelope /></a><a href={PROFILE.whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp Julius"><FaWhatsapp /></a></div></div><div className="section-wrap footer-bottom"><span>© {new Date().getFullYear()} Julius Aako. All rights reserved.</span><a href="#home">Back to top ↑</a><span>Designed & built with care.</span></div></footer>
     </div>
   );
 }
+
+export default App;
