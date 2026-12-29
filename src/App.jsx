@@ -22,9 +22,6 @@ import {
   FaNodeJs,
 } from 'react-icons/fa';
 
-// ==============================
-// PROFILE
-// ==============================
 
 const PROFILE = {
   name: 'Julius Aako',
@@ -40,9 +37,6 @@ const PROFILE = {
     'I design and build digital products that solve real problems — from thoughtful interfaces to powerful applications behind the scenes.',
 };
 
-// ==============================
-// PROJECTS
-// ==============================
 
 const PROJECTS = [
   {
@@ -97,9 +91,6 @@ const PROJECTS = [
   },
 ];
 
-// ==============================
-// SKILLS
-// ==============================
 
 const SKILLS = [
   {
@@ -194,9 +185,7 @@ function SectionHeading({ eyebrow, title, copy, light = false }) {
   );
 }
 
-// ==============================
-// MAIN APP
-// ==============================
+
 
 function App() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -220,10 +209,7 @@ function App() {
     message: '',
   });
 
-  // ==============================
-  // THEME
-  // ==============================
-
+ 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
 
@@ -238,9 +224,7 @@ function App() {
     setTheme((current) => (current === 'dark' ? 'light' : 'dark'));
   };
 
-  // ==============================
-  // PROJECT CATEGORIES
-  // ==============================
+ 
 
   const categories = useMemo(() => {
     const projectCategories = PROJECTS
@@ -250,9 +234,7 @@ function App() {
     return ['All', ...new Set(projectCategories)];
   }, []);
 
-  // ==============================
-  // PROJECT FILTERING
-  // ==============================
+  
 
   const visibleProjects = useMemo(() => {
     if (filter === 'All') {
@@ -266,9 +248,7 @@ function App() {
     );
   }, [filter]);
 
-  // ==============================
-  // SCROLL REVEAL ANIMATION
-  // ==============================
+  
 
   useEffect(() => {
     if (!('IntersectionObserver' in window)) {
@@ -300,9 +280,6 @@ function App() {
     return () => observer.disconnect();
   }, [visibleProjects]);
 
-  // ==============================
-  // NAVIGATION
-  // ==============================
 
   const closeMenu = () => {
     setMenuOpen(false);
@@ -312,10 +289,7 @@ function App() {
     setMenuOpen((current) => !current);
   };
 
-  // ==============================
-  // CONTACT FORM
-  // ==============================
-
+  
   const updateForm = (field, value) => {
     setForm((current) => ({
       ...current,
@@ -338,24 +312,9 @@ ${form.message}`;
     window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 
-  // ==============================
-  // RENDER
-  // ==============================
-
+  
   return (
     <div className="site-shell">
-
-      {/* TOP BAR */}
-
-      <div className="topline">
-        <span>
-          <i /> Available for selected projects
-        </span>
-
-        <span className="topline-location">
-          <FaMapMarkerAlt /> {PROFILE.location}
-        </span>
-      </div>
 
       {/* HEADER */}
 
@@ -421,6 +380,19 @@ ${form.message}`;
           </button>
         </div>
       </header>
+
+      {/* TOP BAR */}
+
+      <div className="topline">
+        <span>
+          <i /> Available for selected projects
+        </span>
+
+        <span className="topline-location">
+          <FaMapMarkerAlt /> {PROFILE.location}
+        </span>
+      </div>
+
 
       <main>
 
