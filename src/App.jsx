@@ -117,12 +117,12 @@ const SKILLS = [
   },
   {
     name: 'Backend development',
-    detail: 'Node.js · Express · REST APIs',
+    detail: 'Node.js · Express · Java · C# · REST APIs',
     icon: FaNodeJs,
     knowledge:
       'I develop application logic and API layers that connect the interface to data, services and business workflows.',
     strengths: [
-      'Node.js and Express',
+      'Java, C#, Node.js and Express',
       'REST API design and integration',
       'Authentication and validation',
       'Server-side application logic',
@@ -156,7 +156,7 @@ const SKILLS = [
   },
   {
     name: 'Cloud & delivery',
-    detail: 'Cloudflare · Vercel · Render · CI/CD',
+    detail: 'Cloudflare · Vercel · Render · GIT Control Version · CI/CD',
     icon: FaCloud,
     knowledge:
       'I deploy web applications, configure hosting and manage the steps between local development and a reliable live product. I can work with Cloudflare Pages and Workers alongside platforms such as Vercel and Render.',
@@ -183,9 +183,6 @@ const SKILLS = [
   },
 ];
 
-// ==============================
-// REUSABLE SECTION HEADING
-// ==============================
 
 function SectionHeading({ eyebrow, title, copy, light = false }) {
   return (
