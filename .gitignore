@@ -2,3 +2,7 @@ node_modules
 dist
 .env
 .vite
+
+# Cloudflare Workers local files
+.wrangler
+.dev.vars*
