@@ -216,3 +216,26 @@
     transition: none !important;
   }
 }
+
+/* Allow normal page scrolling over skill cards */
+.aj-skill-card {
+  touch-action: pan-y;
+  overscroll-behavior: auto;
+}
+
+/* Prevent the card faces from becoming scroll containers */
+.aj-skill-face {
+  overflow: hidden !important;
+  overscroll-behavior: auto !important;
+}
+
+/* Keep the back face from capturing wheel scrolling */
+.aj-skill-back {
+  overflow-y: hidden !important;
+  overscroll-behavior: auto !important;
+}
+
+/* Preserve normal vertical page scrolling on mobile */
+.aj-skills-grid {
+  touch-action: pan-y;
+}
