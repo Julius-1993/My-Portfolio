@@ -1,3 +1,4 @@
+import './skill-card-flip.css';
 import React, { useEffect, useMemo, useState } from 'react';
 import {
   FaArrowRight, FaExternalLinkAlt, FaBars, FaCheck,
@@ -19,20 +20,20 @@ const PROFILE = {
 
 const PROJECTS = [
   { id: 1, title: 'Ujimal Enterprise', category: 'E-commerce', description: 'An online solar-products storefront that helps customers explore products and shop with confidence.', image: '/images/Ujimal.PNG', url: 'https://ecommerce-sage-tau-31.vercel.app/', tags: ['E-commerce', 'Online store'] },
-  { id: 2, title: 'Real Estate Platform', category: 'Web application', description: 'A property-focused web experience for discovering real-estate opportunities.', image: '/images/Realestate.PNG', url: 'https://realestate-ym5e.onrender.com/', tags: ['Real estate', 'Web app'] },
+  { id: 2, title: 'EDTEK Inventory', category: 'Web application', description: 'An inventory-management solution created for EDTEK Interactive.', image: '/images/Inventory.PNG', url: 'https://edtekstore.vercel.app/', tags: ['Inventory', 'Management'] },
   { id: 3, title: 'Auto-Mart', category: 'Web application', description: 'An automotive marketplace concept for browsing a range of vehicles and automobile offerings.', image: '/images/Auto-Mart.PNG', url: 'https://auto-mart-rosy.vercel.app/', tags: ['Automotive', 'Marketplace'] },
   { id: 4, title: 'EDTEK Smartboard', category: 'E-commerce', description: 'An e-commerce experience for interactive smartboard products, supported by an admin dashboard.', image: '/images/Edtek.PNG', url: 'https://edteksmartboard.vercel.app/', tags: ['E-commerce', 'Admin dashboard'] },
   { id: 5, title: 'Best in Black', category: 'Booking & logistics', description: 'A cargo and logistics platform concept with flight-booking functionality and an admin dashboard.', image: '/images/BinB.PNG', url: 'https://bestinblack.vercel.app/', tags: ['Logistics', 'Booking'] },
-  { id: 6, title: 'EDTEK Inventory', category: 'Web application', description: 'An inventory-management solution created for EDTEK Interactive.', image: '/images/Inventory.PNG', url: 'https://edtekstore.vercel.app/', tags: ['Inventory', 'Management'] },
+
 ];
 
 const SKILLS = [
-  { name: 'Frontend development', detail: 'React · Next.js · Tailwind CSS', icon: FaReact },
-  { name: 'Backend development', detail: 'Node.js · Express · REST APIs', icon: FaNodeJs },
-  { name: 'Data & storage', detail: 'MongoDB · MySQL · PostgreSQL', icon: FaDatabase },
-  { name: 'Mobile development', detail: 'React Native · Flutter · Expo', icon: FaMobileAlt },
-  { name: 'Cloud & delivery', detail: 'Vercel · Render · CI/CD', icon: FaCloud },
-  { name: 'Product engineering', detail: 'Dashboards · Integrations · UX', icon: FaLayerGroup },
+  { name: 'Frontend development', detail: 'React · Next.js · Tailwind CSS', icon: FaReact, knowledge: 'I build responsive, component-based interfaces with a focus on clear navigation, reusable UI and smooth interactions.', strengths: ['React component architecture', 'Responsive layouts with Tailwind CSS', 'State-driven interfaces', 'Accessible UI patterns'] },
+  { name: 'Backend development', detail: 'Node.js · Express · REST APIs', icon: FaNodeJs, knowledge: 'I develop application logic and API layers that connect the interface to data, services and business workflows.', strengths: ['Node.js and Express', 'REST API design and integration', 'Authentication and validation', 'Server-side application logic'] },
+  { name: 'Data & storage', detail: 'MongoDB · MySQL · PostgreSQL', icon: FaDatabase, knowledge: 'I work with structured and document databases to organise application data and support reliable create, read, update and delete workflows.', strengths: ['MongoDB document modelling', 'Relational database fundamentals', 'CRUD operations and queries', 'Data relationships and validation'] },
+  { name: 'Mobile development', detail: 'React Native · Flutter · Expo', icon: FaMobileAlt, knowledge: 'I explore cross-platform mobile development, building mobile experiences around familiar product flows and device-sized interfaces.', strengths: ['React Native and Expo', 'Flutter fundamentals', 'Mobile-first interaction patterns', 'Reusable cross-platform UI'] },
+  { name: 'Cloud & delivery', detail: 'Cloudflare · Vercel · Render · CI/CD', icon: FaCloud, knowledge: 'I deploy web applications, configure hosting and manage the steps between local development and a reliable live product. I can work with Cloudflare Pages and Workers alongside platforms such as Vercel and Render.', strengths: ['Cloudflare Pages deployments', 'Cloudflare Workers and Wrangler basics', 'Vercel and Render hosting', 'Builds, environment variables and releases', 'Production troubleshooting'] },
+  { name: 'Product engineering', detail: 'Dashboards · Integrations · UX', icon: FaLayerGroup, knowledge: 'I bring product requirements, user experience and engineering together to deliver useful tools for real business needs.', strengths: ['Admin and management dashboards', 'Third-party service integrations', 'Workflow-focused UX', 'Maintainable feature development'] },
 ];
 
 function SectionHeading({ eyebrow, title, copy, light = false }) {
@@ -43,6 +44,7 @@ function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [theme, setTheme] = useState(() => localStorage.getItem('aj-theme') || 'dark');
   const [filter, setFilter] = useState('All');
+  const [flippedSkill, setFlippedSkill] = useState(null);
   const [form, setForm] = useState({ name: '', email: '', message: '' });
 
   useEffect(() => {
@@ -77,7 +79,7 @@ function App() {
     <div className="site-shell">
       <div className="topline"><span><i /> Available for selected projects</span><span className="topline-location"><FaMapMarkerAlt /> Lagos, Nigeria</span></div>
       <header className="site-header">
-        <a className="brand" href="#home" onClick={closeMenu} aria-label="AJ home"><span className="brand-mark">AJ<span>.</span></span><span className="brand-caption">DIGITAL STUDIO</span></a>
+        <a className="brand" href="#home" onClick={closeMenu} aria-label="AJ home"><span className="brand-mark"><img src="favicon.png" alt="Julius Aako" width="40" height="40" /></span><span className="brand-caption">DEV PORTFOLIO</span></a>
         <nav className={`main-nav ${menuOpen ? 'nav-open' : ''}`} aria-label="Main navigation">
           <a href="#about" onClick={closeMenu}>About</a><a href="#services" onClick={closeMenu}>Expertise</a><a href="#work" onClick={closeMenu}>Projects</a><a href="#contact" onClick={closeMenu}>Contact</a>
           <a className="nav-cta" href={PROFILE.whatsapp} target="_blank" rel="noreferrer" onClick={closeMenu}>Let’s talk <FaExternalLinkAlt /></a>
@@ -113,8 +115,82 @@ function App() {
           </div>
         </section>
 
-        <section className="expertise-section" id="services"><div className="section-wrap"><SectionHeading eyebrow="WHAT I BRING TO THE TABLE" title={<>A versatile toolkit<br /><span>for ambitious ideas.</span></>} copy="The right tools for the problem — with a focus on performance, maintainability and a polished user experience." /><div className="skills-grid">{SKILLS.map((skill, index) => { const Icon = skill.icon; return <article className="skill-card reveal" key={skill.name}><div className="skill-top"><span className="skill-icon"><Icon /></span><span className="skill-number">0{index + 1}</span></div><h3>{skill.name}</h3><p>{skill.detail}</p><span className="skill-arrow"><FaExternalLinkAlt /></span></article>; })}</div></div></section>
 
+        <section className="expertise-section" id="services">
+          <div className="section-wrap">
+            <SectionHeading
+              eyebrow="WHAT I BRING TO THE TABLE"
+              title={
+                <>
+                  A versatile toolkit<br />
+                  <span>for ambitious ideas.</span>
+                </>
+              }
+              copy="The right tools for the problem — with a focus on performance, maintainability and a polished user experience."
+            />
+
+            <div className="aj-skills-grid">
+              {SKILLS.map((skill, index) => {
+                const Icon = skill.icon;
+                const isFlipped = flippedSkill === skill.name;
+
+                return (
+                  <button
+                    type="button"
+                    key={skill.name}
+                    className={`aj-skill-card${isFlipped ? ' is-flipped' : ''}`}
+                    onClick={() =>
+                      setFlippedSkill((current) =>
+                        current === skill.name ? null : skill.name
+                      )
+                    }
+                    aria-pressed={isFlipped}
+                    aria-label={`${isFlipped ? 'Show overview of' : 'Show knowledge about'} ${skill.name}`}
+                  >
+                    <span className="aj-skill-card-inner">
+                      <span className="aj-skill-face aj-skill-front">
+                        <span className="aj-skill-top">
+                          <span className="aj-skill-icon"><Icon /></span>
+                          <span className="aj-skill-number">0{index + 1}</span>
+                        </span>
+
+                        <span className="aj-skill-title">{skill.name}</span>
+                        <span className="aj-skill-summary">{skill.detail}</span>
+                        <span className="aj-skill-hint">
+                          CLICK TO EXPLORE <FaArrowRight />
+                        </span>
+                      </span>
+
+                      <span className="aj-skill-face aj-skill-back">
+                        <span className="aj-skill-back-heading">
+                          <Icon />
+                          <span>WHAT I KNOW</span>
+                          <span className="aj-skill-number">0{index + 1}</span>
+                        </span>
+
+                        <span className="aj-skill-title">{skill.name}</span>
+                        <span className="aj-skill-knowledge">{skill.knowledge}</span>
+
+                        <span className="aj-skill-strengths">
+                          {skill.strengths.map((strength) => (
+                            <span key={strength}>
+                              <FaCheck /> {strength}
+                            </span>
+                          ))}
+                        </span>
+
+                        <span className="aj-skill-hint">
+                          CLICK TO GO BACK <FaArrowRight />
+                        </span>
+                      </span>
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        </section>
+        
         <section className="work-section section-wrap" id="work"><div className="work-heading"><SectionHeading eyebrow="A SELECTION OF MY WORK" title={<>Made with intent.<br /><span>Built to be useful.</span></>} copy="A few projects across commerce, business tools and digital services." /><div className="project-count"><strong>06</strong><span>FEATURED<br />PROJECTS</span></div></div>
           <div className="project-filters" aria-label="Filter projects">{categories.map((category) => <button key={category} className={filter === category ? 'filter-active' : ''} onClick={() => setFilter(category)}>{category}</button>)}</div>
           <div className="projects-grid">{visibleProjects.map((project, index) => <article className="project-card reveal" key={project.id}><a className="project-image" href={project.url} target="_blank" rel="noreferrer" aria-label={`View ${project.title}`}><img src={project.image} alt={`${project.title} website preview`} loading="lazy" /><span className="project-open"><FaExternalLinkAlt /></span><span className="project-index">0{project.id}</span></a><div className="project-info"><div><span className="project-category">{project.category}</span><h3>{project.title}</h3><p>{project.description}</p><div className="project-tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div><a className="project-link" href={project.url} target="_blank" rel="noreferrer" aria-label={`Open ${project.title}`}><FaExternalLinkAlt /></a></div></article>)}</div>
@@ -124,7 +200,7 @@ function App() {
         <section className="contact-section" id="contact"><div className="section-wrap contact-wrap"><div className="contact-copy reveal"><span className="eyebrow">HAVE SOMETHING IN MIND?</span><h2>Let’s make<br /><span>it happen.</span></h2><p>Have an idea, a challenge to solve or a team that needs an extra pair of hands? I’d love to hear about it.</p><a className="contact-email" href={`mailto:${PROFILE.email}`}>{PROFILE.email} <FaExternalLinkAlt /></a></div><form className="contact-form reveal" onSubmit={submitMessage}><div className="form-heading"><span>START A CONVERSATION</span><p>Tell me a little about what you’re working on.</p></div><label>Your name<input required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="How should I address you?" /></label><label>Email address<input required type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="you@example.com" /></label><label>Project details<textarea required rows="4" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} placeholder="A few details about your idea..." /></label><button className="button button-primary form-submit" type="submit">Send message via WhatsApp <FaExternalLinkAlt /></button><small className="form-note">This opens WhatsApp with your message ready to send.</small></form></div></section>
       </main>
 
-      <footer className="site-footer"><div className="section-wrap footer-main"><a className="brand footer-brand" href="#home"><span className="brand-mark">AJ<span>.</span></span><span className="brand-caption">DIGITAL STUDIO</span></a><p>Thoughtful digital experiences,<br />built one line at a time.</p><div className="footer-links"><a href={`mailto:${PROFILE.email}`} aria-label="Email Julius"><FaEnvelope /></a><a href={PROFILE.whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp Julius"><FaWhatsapp /></a></div></div><div className="section-wrap footer-bottom"><span>© {new Date().getFullYear()} Julius Aako. All rights reserved.</span><a href="#home">Back to top ↑</a><span>Designed & built with care.</span></div></footer>
+      <footer className="site-footer"><div className="section-wrap footer-main"><a className="brand footer-brand" href="#home"><span className="brand-mark"><img src="favicon.png" alt="Julius Aako" width="40" height="40" /></span><span className="brand-caption">DEV PORTFOLIO</span></a><p>Thoughtful digital experiences,<br />built one line at a time.</p><div className="footer-links"><a href={`mailto:${PROFILE.email}`} aria-label="Email Julius"><FaEnvelope /></a><a href={PROFILE.whatsapp} target="_blank" rel="noreferrer" aria-label="WhatsApp Julius"><FaWhatsapp /></a></div></div><div className="section-wrap footer-bottom"><span>© {new Date().getFullYear()} Julius Aako. All rights reserved.</span><a href="#home">Back to top ↑</a><span>Designed & built with care.</span></div></footer>
     </div>
   );
 }
