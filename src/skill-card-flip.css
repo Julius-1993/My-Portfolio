@@ -223,19 +223,20 @@
   overscroll-behavior: auto;
 }
 
-/* Prevent the card faces from becoming scroll containers */
 .aj-skill-face {
-  overflow: hidden !important;
-  overscroll-behavior: auto !important;
+  min-height: 0;
+  overscroll-behavior: auto;
 }
 
-/* Keep the back face from capturing wheel scrolling */
 .aj-skill-back {
-  overflow-y: hidden !important;
-  overscroll-behavior: auto !important;
+  overflow-y: auto !important;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: auto !important;
+  scrollbar-width: thin;
 }
 
-/* Preserve normal vertical page scrolling on mobile */
 .aj-skills-grid {
   touch-action: pan-y;
+  overscroll-behavior: auto;
 }
